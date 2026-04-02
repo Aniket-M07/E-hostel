@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply Gate Pass</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+      overflow-y: auto;
+      padding-bottom: 80px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      border-bottom-left-radius: 50% 10%;
+      border-bottom-right-radius: 50% 10%;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .info span {
+      display: block;
+    }
+
+    .section {
+      padding: 15px 20px;
+    }
+
+    .section h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .date-scroll,
+    .time-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    .date-scroll div,
+    .time-scroll div {
+      min-width: 60px;
+      padding: 8px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .date-scroll div.selected,
+    .time-scroll div.selected {
+      background: #00A9AB;
+      color: white;
+      font-weight: bold;
+      transform: scale(1.05);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 10px 0;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      outline: none;
+      background-color: #f9f9f9;
+    }
+
+    .place-icon {
+      position: relative;
+    }
+
+    .place-icon i {
+      position: absolute;
+      right: 15px;
+      top: 32px;
+      color: gray;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ccc;
+    }
+
+    .apply-btn {
+      background: #00A9AB;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .apply-btn i {
+      transform: rotate(180deg);
+    }
+
+    .popup {
+  position: fixed;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #00A9AB;
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  z-index: 9999;
+  display: none;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.popup h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #00A9AB;
+}
+
+.popup img {
+  width: 60px;
+  height: 60px;
+  margin-top: 10px;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <a href="student home.html" style="position: absolute; left: 20px; top: 20px; color: white; font-size: 20px;"><i class="fas fa-arrow-left"></i></a>
+      <h2>Apply Gate Pass</h2>
+      <img src="profile.png" alt="User">
+      <div class="info">
+        <span><strong>Aniket</strong></span>
+        <span>Room No. : 409</span>
+        <span>Roll No. : 230136xxxx</span>
+        <span>Phone No. : 931536xxxx</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Out Date & Time</h3>
+      <div class="date-scroll" id="out-dates">
+        <div>Sun<br>6</div>
+        <div>Mon<br>7</div>
+        <div>Tues<br>8</div>
+        <div>Wed<br>9</div>
+        <div>Thurs<br>10</div>
+        <div>Fri<br>11</div>
+        <div>Sat<br>12</div>
+      </div>
+      <div class="time-scroll" id="out-times">
+        <div>10:00 AM</div>
+        <div>11:00 AM</div>
+        <div>12:00 AM</div>
+        <div>01:00 PM</div>
+      </div>
+
+      <div class="place-icon">
+        <h3>Place</h3>
+        <input type="text" placeholder="Enter destination">
+        <i class="fas fa-location-dot"></i>
+      </div>
+
+      <h3>Reason</h3>
+      <textarea rows="3" placeholder="Write your reason..."></textarea>
+
+      <h3>In Date & Time</h3>
+      <div class="date-scroll" id="in-dates">
+        <div>Thurs<br>10</div>
+        <div>Fri<br>11</div>
+        <div>Sat<br>12</div>
+        <div>Sun<br>13</div>
+        <div>Mon<br>14</div>
+        <div>Tues<br>15</div>
+        <div>Wed<br>16</div>
+      </div>
+      <div class="time-scroll" id="in-times">
+        <div>08:00 AM</div>
+        <div>09:00 AM</div>
+        <div>10:00 AM</div>
+        <div>11:00 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="apply-btn" onclick="submitApplication()">Apply Now <i class="fas fa-angle-double-right"></i></button>
+  </div>
+
+  <div class="popup" id="popupMessage">
+    <h2>Applied successfully!</h2>
+    <img src="Check.png" alt="Success Icon">
+  </div>
+  
+
+  <script>
+    function enableSingleSelect(containerId) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", function (e) {
+        if (e.target && e.target.nodeName === "DIV") {
+          [...container.children].forEach(child => child.classList.remove("selected"));
+          e.target.classList.add("selected");
+        }
+      });
+    }
+
+    enableSingleSelect("out-dates");
+    enableSingleSelect("out-times");
+    enableSingleSelect("in-dates");
+    enableSingleSelect("in-times");
+
+    function submitApplication() {
+  const popup = document.getElementById("popupMessage");
+  popup.style.display = "block";
+
+  setTimeout(() => {
+    popup.style.display = "none";
+    window.location.href = "student home.html";
+  }, 2000);
+}
+
+  </script>
+
+</body>
+</html>

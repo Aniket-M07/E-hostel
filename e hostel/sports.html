@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Borrow Sports</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #000;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      background-color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+      cursor: pointer;
+      width: 90px;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      padding: 10px;
+      background-color: #f3f3f3;
+      object-fit: contain;
+    }
+
+    .card p {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: white;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .bottom-nav div {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .bottom-nav img {
+      width: 24px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="back-btn" onclick="history.back()">←</div>
+    <h2>Borrow Sports</h2>
+  </div>
+
+  <div class="container">
+    <div class="title">Available Items</div>
+    <div class="grid">
+      <div class="card">
+        <img src="assets/images/basketball.png" alt="Basketball">
+        <p>Basketball</p>
+      </div>
+      <div class="card">
+        <img src="assets/images/cricket.png" alt="Cricket">
+        <p>Cricket</p>
+      </div>
+      <div class="card">
+        <img src="assets/images/lawn_tennis.png" alt="Lawn Tennis">
+        <p>Lawn Tennis</p>
+      </div>
+      <div class="card">
+        <img src="assets/images/table_tennis.png" alt="Table Tennis">
+        <p>Table Tennis</p>
+      </div>
+      <div class="card">
+        <img src="assets/images/snooker.png" alt="Snooker">
+        <p>Snooker</p>
+      </div>
+      <div class="card">
+        <img src="assets/images/volleyball.png" alt="Volleyball">
+        <p>Volleyball</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div>
+      <img src="assets/icons/home.png" alt="Home">
+      <div>Home</div>
+    </div>
+    <div>
+      <img src="assets/icons/community.png" alt="Community">
+      <div>Community</div>
+    </div>
+    <div>
+      <img src="assets/icons/messages.png" alt="Messages">
+      <div>Messages</div>
+    </div>
+    <div>
+      <img src="assets/icons/settings.png" alt="Settings">
+      <div>Settings</div>
+    </div>
+  </div>
+
+</body>
+</html>

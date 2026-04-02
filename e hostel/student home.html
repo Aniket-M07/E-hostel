@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigiHostel Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    header h2 {
+      font-size: 1.2rem;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 300px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .section-title {
+      margin: 20px 0 10px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .services, .resources, .mess-menu {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .item {
+      text-align: center;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .item img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+
+    footer div {
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    @media (min-width: 768px) {
+      .services, .resources, .mess-menu {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+      .item {
+        width: 70px;
+      }
+    }
+
+    .gate-pass-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 10px 15px;
+      background-color: #fff;
+      text-decoration: none;
+      color: #000;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+      transition: transform 0.2s ease;
+    }
+
+    .gate-pass-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .bus-icon {
+      width: 40px;
+      height: auto;
+      margin-right: 10px;
+    }
+
+    .gate-pass-card span.arrow {
+      font-size: 1.5rem;
+      color: teal;
+    }
+
+    a {
+      text-decoration: none;
+      color: black;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      width: 80%;
+      max-width: 300px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .popup-buttons {
+      margin-top: 20px;
+    }
+
+    .popup-buttons button {
+      margin: 0 10px;
+      padding: 10px 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .green-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .red-btn {
+      background-color: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h2>Hello Aniket 👋</h2>
+    <span>🔔</span>
+  </header>
+
+  <img src="event.png" alt="events" class="logo" />
+
+  <a href="gatepass.html" class="gate-pass-card">
+    <img src="bus.png" alt="Bus Icon" class="bus-icon">
+    <span>Apply Gate Pass</span>
+    <span class="arrow">›</span>
+  </a>
+
+  <div class="section-title">Services</div>
+  <div class="services">
+    <div class="item" onclick="openPopup()"><img src="electricity.png" alt="Electricity"><div>Electricity</div></div>
+    <div class="item" onclick="openPopup()"><img src="cleaning.png" alt="Cleaning"><div>Cleaning</div></div>
+    <div class="item" onclick="openPopup()"><img src="plumbing.png" alt="Plumbing"><div>Plumbing</div></div>
+    <div class="item" onclick="openPopup()"><img src="repair.png" alt="Repair"><div>Repairing</div></div>
+  </div>
+
+  <div class="section-title">Borrow Resources</div>
+  <div class="resources">
+    <a href="sports.html"><div class="item"><img src="sports.png" alt="Sports"><div>Sports</div></div></a>
+    <div class="item"><img src="tv.png" alt="TV"><div>Television</div></div>
+    <div class="item"><img src="music.png" alt="Music"><div>Music</div></div>
+  </div>
+
+  <div class="section-title">Mess Menu</div>
+  <div class="mess-menu">
+    <div class="item"><img src="breakfast.png" alt="Breakfast"><div>Breakfast</div></div>
+    <div class="item"><img src="lunch.png" alt="Lunch"><div>Lunch</div></div>
+    <div class="item"><img src="snacks.png" alt="Snacks"><div>Snacks</div></div>
+    <div class="item"><img src="dinner.png" alt="Dinner"><div>Dinner</div></div>
+  </div>
+</div>
+<br>
+<br>
+<!-- Confirmation Popup -->
+<div id="confirmationPopup" class="popup">
+  <div class="popup-content">
+    <img src="electricity.png" alt="icon" style="width: 60px;">
+    <p><strong>Electricity</strong></p>
+    <p>You are raising a ticket!!!<br>Are you sure???</p>
+    <div class="popup-buttons">
+      <button class="green-btn" onclick="showSuccess()">✔</button>
+      <button class="red-btn" onclick="closePopup()">✖</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Popup -->
+<div id="successPopup" class="popup">
+  <div class="popup-content">
+    <p style="font-size: 24px; color: green;">✔</p>
+    <p><strong>Confirmed!!!</strong><br>Yay!!! Your ticket is raised!!!!</p>
+  </div>
+</div>
+
+<footer>
+  <a href="#"><div>🏠<br/>Home</div></a>
+  <a href="#"><div>💬<br/>Community</div></a>
+  <a href="#"><div>✉️<br/>Messages</div></a>
+  <a href="settings stu.html"><div>⚙️<br/>Settings</div></a>
+</footer>
+
+<script>
+  function openPopup() {
+    document.getElementById("confirmationPopup").style.display = "flex";
+  }
+
+  function closePopup() {
+    document.getElementById("confirmationPopup").style.display = "none";
+  }
+
+  function showSuccess() {
+    closePopup();
+    document.getElementById("successPopup").style.display = "flex";
+    setTimeout(() => {
+      document.getElementById("successPopup").style.display = "none";
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    .settings-container {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .header i {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .profile-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .profile-info {
+      flex-grow: 1;
+    }
+
+    .profile-info h3 {
+      margin: 0;
+      color: teal;
+    }
+
+    .profile-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: gray;
+    }
+
+    .edit-icon {
+      color: teal;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .settings-list {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .setting-right {
+      color: teal;
+      font-size: 1.2rem;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #ccc;
+      border-radius: 20px;
+      transition: 0.4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: teal;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .logout {
+      color: #e74c3c;
+      padding: 20px 0;
+      text-align: left;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout i {
+      margin-right: 10px;
+    }
+    a{
+        text-decoration: none;
+        color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="header">
+      <a href="student home.html"><i class="fas fa-chevron-left"></i></a> Settings
+    </div>
+
+    <div class="profile-card">
+      <img src="profile.png" alt="Profile">
+      <div class="profile-info">
+        <h3>Aniket</h3>
+        <p>m.aniket0007@gmail.com</p>
+      </div>
+      <i class="fas fa-user-edit edit-icon"></i>
+    </div>
+
+    <div class="settings-list">
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-user"></i> Edit profile
+        </div>
+        <div class="setting-right"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-language"></i> Language
+        </div>
+        <div class="setting-right"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-moon"></i> Dark mode
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-lock"></i> Rules and Regulation
+        </div>
+        <div class="setting-right"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-user-friends"></i> Warden
+        </div>
+        <div class="setting-right"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <i class="fas fa-user-plus"></i> Invite friends
+        </div>
+        <div class="setting-right"><i class="fas fa-chevron-right"></i></div>
+      </div>
+    </div>
+    <a href="login url.html">
+    <div class="logout">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </div>
+  </a>
+  </div>
+</body>
+</html>
